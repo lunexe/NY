@@ -99,7 +99,7 @@ function render() {
   const finalTen = finalMinute && remaining <= 10;
   document.body.classList.toggle('final-ten', finalTen);
   document.body.style.setProperty('--final-glow', finalTen ? String((11 - remaining) / 10) : '0');
-  $('countdown').hidden = finalMinute;
+  $('countdown').hidden = state !== 'before' || finalMinute;
   $('final-countdown').hidden = !finalMinute;
   $('timer-title').textContent = state === 'before' ? 'ДО НОВОГО ГОДА' : 'НОВЫЙ ГОД НАСТУПИЛ!';
   if (finalMinute) {
@@ -184,7 +184,6 @@ function playTickSound(second) {
   tickVoice = osc;
   osc.onended = () => { if (tickVoice === osc) tickVoice = null; osc.disconnect(); gain.disconnect(); };
   osc.start(start); osc.stop(start + .052);
-  if (player && musicPlaying) duckMusicVolume(1500);
 }
 function ringBells() {
   if (!soundEnabled || !audio || audio.state !== 'running') return;
@@ -258,12 +257,13 @@ const tracks = (Array.isArray(window.NY_PLAYLIST) ? window.NY_PLAYLIST : []).fil
 let player = null;
 let trackIndex = 0;
 let musicPlaying = false;
+let musicError = '';
 let duckTimer = null;
 const musicBaseVolume = .65;
 function updateMusicButton() {
   $('music-toggle').setAttribute('aria-pressed', String(musicPlaying));
   $('music-toggle').setAttribute('aria-label', musicPlaying ? 'Выключить музыку' : 'Включить музыку');
-  $('music-toggle').title = tracks[trackIndex]?.title || 'Музыка';
+  $('music-toggle').title = musicError || tracks[trackIndex]?.title || 'Музыка';
   $('music-label').textContent = musicPlaying ? 'Музыка вкл.' : 'Музыка';
   $('music-toggle').firstElementChild.textContent = musicPlaying ? '❚❚' : '▶';
 }
@@ -283,11 +283,12 @@ async function playCurrent() {
   try {
     await player.play();
     musicPlaying=true;
+    musicError='';
     if (voices.length) duckMusicVolume(15000);
   } catch (_) {
     musicPlaying=false;
     // Отсутствующий файл или запрет браузера: не ломаем часы и открытку.
-    $('music-toggle').title='Музыка недоступна: проверьте файл';
+    musicError='Музыка недоступна: проверьте файл';
   }
   updateMusicButton();
 }
@@ -295,6 +296,7 @@ function changeTrack() {
   if (!player || tracks.length < 2) return;
   const wasPlaying=musicPlaying;
   player.pause();
+  musicError='';
   trackIndex=(trackIndex+1)%tracks.length;
   player.src=tracks[trackIndex].src;
   if (wasPlaying) playCurrent();
@@ -317,7 +319,7 @@ function initMusic() {
     if(tracks.length===1){player.currentTime=0;playCurrent();}
     else changeTrack();
   });
-  player.addEventListener('error',()=>{musicPlaying=false;updateMusicButton();$('music-toggle').title='Музыка недоступна: проверьте файл';});
+  player.addEventListener('error',()=>{musicPlaying=false;musicError='Музыка недоступна: проверьте файл';updateMusicButton();});
   updateMusicButton();
 }
 
