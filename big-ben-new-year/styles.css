@@ -319,3 +319,5 @@ body.tv-mode .greeting-actions, body.tv-mode .card-status, body.tv-mode .close-g
 @media (prefers-reduced-motion: reduce) {
   .sparkler, body.final-ten .dial { transition: none; }
 }
+
+.sound-button[data-pending="true"] { border-color: #e8c78b99; color: #f5d399; }

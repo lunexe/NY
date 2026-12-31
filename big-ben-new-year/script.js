@@ -194,12 +194,20 @@ function ringBells() {
   duckMusicVolume(15500);
   for (let i=0; i<12; i++) bell(start + i * 1.08, 196, CONFIG.bellVolume, 2.5);
 }
+// Различаем намерение включить звук (по умолчанию true) и разрешённое
+// браузером состояние AudioContext. Нельзя изображать активный звук до разрешения.
+let soundClickWasPending = false;
 function updateSoundButton() {
-  $('sound').setAttribute('aria-pressed', String(soundEnabled));
-  $('sound').setAttribute('aria-label', soundEnabled ? 'Выключить звук курантов' : 'Включить звук курантов');
-  $('sound').title = !soundEnabled ? 'Куранты выключены' : audio?.state === 'running'
-    ? 'Куранты включены' : 'Куранты включены; коснитесь страницы, чтобы разрешить звук';
-  $('sound-label').textContent = soundEnabled ? 'Куранты вкл.' : 'Куранты выкл.';
+  const button = $('sound');
+  const ready = soundEnabled && audio?.state === 'running';
+  const pending = soundEnabled && !ready;
+  button.dataset.pending = String(pending);
+  button.setAttribute('aria-pressed', String(ready));
+  button.setAttribute('aria-label', ready ? 'Выключить звук курантов' : 'Включить звук курантов');
+  button.title = ready ? 'Куранты включены' : pending
+    ? 'Нажмите один раз, чтобы разрешить звук'
+    : 'Куранты выключены';
+  $('sound-label').textContent = ready ? 'Куранты вкл.' : pending ? 'Включить куранты' : 'Куранты выкл.';
 }
 async function ensureAudioReady() {
   if (!soundEnabled) return false;
@@ -218,15 +226,30 @@ async function ensureAudioReady() {
     return false;
   }
 }
-function toggleSound() {
-  soundEnabled = !soundEnabled;
-  if (!soundEnabled) { stopTick(); stopBells(); }
-  else ensureAudioReady();
-  updateSoundButton();
+function rememberSoundButtonIntent() {
+  // AudioContext может перейти running на pointerdown, ещё до click.
+  // Запоминаем состояние видимой кнопки, чтобы первый клик не выключил звук.
+  soundClickWasPending = $('sound').dataset.pending === 'true';
 }
-// Не обходим политику autoplay: если браузер удерживает AudioContext,
-// первый реальный клик/касание или нажатие клавиши разблокирует его.
-function unlockOnGesture() {
+async function toggleSound() {
+  const activate = soundClickWasPending || $('sound').dataset.pending === 'true' || !soundEnabled;
+  soundClickWasPending = false;
+  if (activate) {
+    soundEnabled = true;
+    updateSoundButton();
+    const ready = await ensureAudioReady();
+    if (ready && soundEnabled && lastState === 'before' && !document.body.classList.contains('final-minute')) playTickSound(1);
+  } else {
+    soundEnabled = false;
+    stopTick(); stopBells();
+    updateSoundButton();
+  }
+}
+// Первый жест на любом другом элементе разрешает звук автоматически.
+// Кнопка курантов обрабатывает свой жест сама — иначе pointerdown мог
+// разблокировать AudioContext, а click тут же выключить его.
+function unlockOnGesture(event) {
+  if (event.target instanceof Element && event.target.closest('#sound')) return;
   if (soundEnabled && (!audio || audio.state !== 'running')) ensureAudioReady();
 }
 
@@ -635,6 +658,8 @@ function initDebug() {
 $('greeting-title').textContent=CONFIG.title;
 $('greeting-copy').textContent=CONFIG.message;
 $('preview-badge').hidden=!(preview || testSeconds!==null);
+$('sound').addEventListener('pointerdown',rememberSoundButtonIntent);
+$('sound').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' ')rememberSoundButtonIntent();});
 $('sound').addEventListener('click',toggleSound);
 $('tv-toggle').addEventListener('click',enterTV);
 $('tv-exit').addEventListener('click',exitTV);
