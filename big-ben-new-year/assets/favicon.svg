@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <defs>
+  <pattern id="t" width="22" height="22" patternUnits="userSpaceOnUse">
+   <path fill="#24483d" d="M0 0h22v22H0z"/>
+   <path fill="#733241" opacity=".82" d="M0 7h22v6H0zM7 0h6v22H7z"/>
+   <path fill="#192b3d" opacity=".9" d="M0 16h22v4H0zM16 0h4v22h-4z"/>
+   <path fill="#d6b06b" opacity=".85" d="M0 3h22v1H0zM3 0h1v22H3z"/>
+  </pattern>
+ </defs>
+ <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#t)" stroke="#d7b87f" stroke-width="2"/>
+ <circle cx="32" cy="32" r="22.5" fill="#efd6a3" stroke="#ab7e42" stroke-width="3"/>
+ <circle cx="32" cy="32" r="18.5" fill="#fff1cd" stroke="#cda568" stroke-width="1"/>
+ <path d="M32 15v4m0 26v4M15 32h4m26 0h4M20 20l2 2m20 20 2 2M44 20l-2 2M22 42l-2 2" stroke="#79502f" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M32 32V15M32 32V22" stroke="#503322" stroke-width="3.3" stroke-linecap="round"/><circle cx="32" cy="32" r="2.8" fill="#653b26"/>
+ <path d="m51 5 1.4 4.6L57 11l-4.6 1.4L51 17l-1.4-4.6L45 11l4.6-1.4z" fill="#ffe1a3"/>
+</svg>

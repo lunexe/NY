@@ -279,7 +279,7 @@ body.final-ten .dial {
 body.final-ten .sparkler { opacity: calc(.3 + .7 * var(--final-glow)); transform: translate(-50%,-50%) scale(calc(.75 + .55 * var(--final-glow))); }
 .sparkle-couple { left:54.5%; top:28.6%; }
 .sparkle-group-one { left:52.6%; top:35.2%; }
-.sparkle-group-two { left:88.9%; top:20.2%; }
+.sparkle-group-two { left:90.4%; top:19.5%; }
 .sparkle-child { left:19.2%; top:61.4%; width:11%; }
 .greeting-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .save-card { background: transparent; color: #66313a; border: 1px solid #9a6d4c; border-radius: 100px; padding: 7px 14px; font-size: 12px; }
