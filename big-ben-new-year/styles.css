@@ -90,8 +90,6 @@ h1 { margin: 0; font: 400 clamp(46px, 5.2vw, 82px)/.98 var(--serif); letter-spac
 }
 .dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
 #numerals { font-size: calc(7.7px * var(--numerals-scale)); }
-.tower-caption { position: absolute; color: #edcc93; bottom: 11px; left: 0; right: 0; text-align: center; letter-spacing: .22em; font-size: 9px; white-space: nowrap; text-shadow: 0 2px 6px #000; }
-.tower-caption span { padding: 0 8px; }
 .timer-card {
   grid-area: timer; border-radius: 15px; padding: 19px 22px 18px;
   background: linear-gradient(130deg, #142f29f5, #14241ff2);
@@ -263,3 +261,61 @@ body.final-minute .timer-card { border-color: #efc87cd9; box-shadow: 0 0 35px #d
 
 body.final-minute .timer-heading { display: none; }
 body.final-minute .final-countdown { padding-block: 10px 12px; }
+
+/* Warm glow grows once per second during the final ten seconds. */
+body { --final-glow: 0; --spark-size: 15%; }
+body.final-ten .dial {
+  border-radius: 50%;
+  box-shadow: 0 0 calc(10px + 22px * var(--final-glow)) calc(2px + 8px * var(--final-glow)) rgb(255 215 126 / calc(.18 + .52 * var(--final-glow)));
+  transition: box-shadow .6s ease;
+}
+.sparkler {
+  display: block; position: absolute; pointer-events: none; z-index: 4;
+  width: var(--spark-size); aspect-ratio: 1;
+  opacity: 0; border-radius: 50%; transform: translate(-50%,-50%) scale(.6);
+  background: radial-gradient(circle,#fff6cb 0%,#ffe4a8ba 10%,#efae4f60 26%,transparent 68%);
+  transition: opacity .65s ease, transform .65s ease;
+}
+body.final-ten .sparkler { opacity: calc(.3 + .7 * var(--final-glow)); transform: translate(-50%,-50%) scale(calc(.75 + .55 * var(--final-glow))); }
+.sparkle-couple { left:54.5%; top:28.6%; }
+.sparkle-group-one { left:52.6%; top:35.2%; }
+.sparkle-group-two { left:88.9%; top:20.2%; }
+.sparkle-child { left:19.2%; top:61.4%; width:11%; }
+.greeting-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.save-card { background: transparent; color: #66313a; border: 1px solid #9a6d4c; border-radius: 100px; padding: 7px 14px; font-size: 12px; }
+.save-card:hover { background: #66313a12; }
+.card-status { display: block; font-size: 11px; color: #754c32; }
+.card-status:not(:empty) { margin-top: 7px; }
+.tv-toggle { gap: 5px; }
+.tv-panel { position: fixed; z-index: 8; right: max(14px, env(safe-area-inset-right)); bottom: max(13px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 9px; font-size: 11px; color: #e9d8b8; background: #0e241fe8; border: 1px solid #d6b77b45; border-radius: 100px; padding: 5px 5px 5px 13px; }
+.tv-panel button { border: 0; border-radius: 100px; background: #e7c68b; color: #203529; font-size: 12px; padding: 7px 12px; }
+body.tv-mode .topbar, body.tv-mode .footer { display: none; }
+body.tv-mode .scene { width: min(94vw, 1740px); padding: 18px 0 42px; }
+body.tv-mode .tower-scene { --tower-height: clamp(440px, 85dvh, 1050px); }
+body.tv-mode .scene-characters { width: min(94%, 680px, calc(var(--tower-height) * .63)); }
+body.tv-mode .greeting-actions, body.tv-mode .card-status, body.tv-mode .close-greeting { display: none; }
+@media (min-width: 900px) {
+  body.tv-mode .intro h1 { font-size: clamp(64px, 7vw, 120px); }
+  body.tv-mode .intro-copy { font-size: clamp(19px, 2vw, 32px); max-width: 660px; }
+  body.tv-mode .eyebrow { font-size: 15px; }
+  body.tv-mode .timer-card { padding: 24px 28px; }
+  body.tv-mode .time-unit span { font-size: clamp(65px, 7.3vw, 115px); }
+  body.tv-mode .colon { font-size: clamp(60px, 7vw, 108px); }
+  body.tv-mode .time-unit small, body.tv-mode .clock-line { font-size: 15px; }
+  body.tv-mode .final-number span { font-size: clamp(105px, 14vw, 210px); }
+  body.tv-mode.celebrating .intro h1 { font-size: clamp(40px, 4vw, 72px); }
+  body.tv-mode.celebrating .timer-card { padding: 12px 20px; }
+  body.tv-mode.celebrating .time-unit span, body.tv-mode.celebrating .colon { font-size: clamp(39px, 4.5vw, 70px); }
+  body.tv-mode.celebrating .greeting { padding: 16px 25px; }
+  body.tv-mode.celebrating .greeting h2 { font-size: clamp(32px, 3.2vw, 54px); }
+  body.tv-mode.celebrating .greeting p:last-of-type { font-size: clamp(17px, 1.6vw, 24px); max-width: 570px; }
+  body.tv-mode.celebrating .greeting-characters { max-width: min(100%, 660px); margin-inline:auto; }
+}
+@media (max-width: 600px) {
+  body.tv-mode .tower-scene { --tower-height: clamp(320px, 48dvh, 460px); }
+  body.tv-mode.celebrating .tower-scene { --tower-height: clamp(240px, 35dvh, 350px); }
+  .tv-panel { max-width: calc(100vw - 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sparkler, body.final-ten .dial { transition: none; }
+}

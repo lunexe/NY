@@ -19,6 +19,7 @@
     </a>
     <div class="controls">
       <button id="sound" class="sound-button" type="button" aria-pressed="true" aria-label="Выключить звук курантов" title="Куранты включены; коснитесь страницы, чтобы разрешить звук"><span aria-hidden="true">♫</span><span id="sound-label">Куранты вкл.</span></button>
+      <button id="tv-toggle" class="sound-button tv-toggle" type="button" aria-pressed="false" aria-label="Режим телевизора" title="Режим большого экрана"><span aria-hidden="true">⛶</span><span>ТВ</span></button>
       <div id="music-controls" class="music-controls" hidden>
         <button id="music-toggle" class="sound-button" type="button" aria-pressed="false" aria-label="Включить музыку"><span aria-hidden="true">▶</span><span id="music-label">Музыка</span></button>
         <button id="music-next" class="music-next" type="button" aria-label="Следующая песня" title="Следующая песня">⏭</button>
@@ -26,6 +27,10 @@
     </div>
   </header>
 
+  <div id="tv-panel" class="tv-panel" hidden>
+    <span id="tv-status" role="status">Большой экран</span>
+    <button id="tv-exit" type="button" aria-label="Выйти из режима телевизора">⛶ Выйти</button>
+  </div>
   <main class="scene">
     <section class="intro">
       <p class="eyebrow"><span aria-hidden="true">✦</span> <span id="event-date">31 ДЕКАБРЯ 2026</span> <span aria-hidden="true">✦</span></p>
@@ -94,13 +99,15 @@
         </div>
       </div>
       <div id="scene-characters" class="scene-characters" hidden aria-label="Семеро друзей встречают Новый год">
-        <div id="scene-couple-wrap" class="hero-couple" hidden><img id="scene-couple" alt="Двое друзей в тёплых зимних шарфах" hidden></div>
+        <div id="scene-couple-wrap" class="hero-couple" hidden><img id="scene-couple" alt="Двое друзей в тёплых зимних шарфах" hidden><span class="sparkler sparkle-couple" aria-hidden="true"></span></div>
         <div id="scene-family-wrap" class="hero-family" hidden>
           <img id="scene-group" alt="Четверо друзей с кружками какао и бенгальскими огнями" hidden>
           <img id="scene-child" class="hero-child" alt="Ребёнок пары" hidden>
+          <span class="sparkler sparkle-group-one" aria-hidden="true"></span>
+          <span class="sparkler sparkle-group-two" aria-hidden="true"></span>
+          <span class="sparkler sparkle-child" aria-hidden="true"></span>
         </div>
       </div>
-      <div class="tower-caption"><span aria-hidden="true">✧</span> ELIZABETH TOWER <span aria-hidden="true">✧</span></div>
     </section>
 
     <section class="timer-card" aria-label="Обратный отсчёт до Нового года">
@@ -133,7 +140,11 @@
           <img id="hero-child" class="hero-child" alt="Ребёнок пары с бенгальским огоньком" hidden>
         </div>
       </div>
-      <button class="replay" id="replay" type="button">✧ Повторить салют</button>
+      <div class="greeting-actions">
+        <button class="replay" id="replay" type="button">✧ Повторить салют</button>
+        <button class="save-card" id="save-card" type="button">↓ Скачать открытку</button>
+      </div>
+      <span class="card-status" id="card-status" role="status"></span>
     </section>
     <button id="open-greeting" class="open-greeting" type="button" hidden>✦ Показать поздравление</button>
   </main>
