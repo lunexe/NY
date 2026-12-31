@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183a32">
+  <title>Встречаем 2027 · Новогодние куранты</title>
+  <meta name="description" content="Последние секунды уходящего года. Встретим новый 2027 год вместе!">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="tartan" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Новогодние куранты">
+      <span class="brand-star" aria-hidden="true">✦</span> <span>NEW YEAR <small>2027</small></span>
+    </a>
+    <div class="controls">
+      <button id="sound" class="sound-button" type="button" aria-pressed="true" aria-label="Выключить звук курантов" title="Куранты включены; коснитесь страницы, чтобы разрешить звук"><span aria-hidden="true">♫</span><span id="sound-label">Куранты вкл.</span></button>
+      <div id="music-controls" class="music-controls" hidden>
+        <button id="music-toggle" class="sound-button" type="button" aria-pressed="false" aria-label="Включить музыку"><span aria-hidden="true">▶</span><span id="music-label">Музыка</span></button>
+        <button id="music-next" class="music-next" type="button" aria-label="Следующая песня" title="Следующая песня">⏭</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="scene">
+    <section class="intro">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> <span id="event-date">31 ДЕКАБРЯ 2026</span> <span aria-hidden="true">✦</span></p>
+      <h1>Встречаем<br><span class="year">2027</span></h1>
+      <p id="intro-copy" class="intro-copy">Тиканье часов, мягкий снег и последние мгновения уходящего года.</p>
+    </section>
+
+    <section class="tower-scene" aria-label="Биг-Бен, живые аналоговые часы">
+      <span class="orbit orbit-one" aria-hidden="true"></span><span class="orbit orbit-two" aria-hidden="true"></span>
+      <div class="tower" id="tower">
+        <!-- Авторский SVG-силуэт: остаётся видимым, если PNG отсутствует. -->
+        <svg id="tower-fallback" class="tower-art" viewBox="0 0 344 930" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="stone" x1="0" x2="1"><stop stop-color="#896c46"/><stop offset=".35" stop-color="#d7bb88"/><stop offset=".65" stop-color="#efcc94"/><stop offset="1" stop-color="#94734b"/></linearGradient>
+            <linearGradient id="roof" x1="0" x2="1"><stop stop-color="#273947"/><stop offset=".55" stop-color="#586576"/><stop offset="1" stop-color="#293a47"/></linearGradient>
+            <radialGradient id="opal"><stop stop-color="#fff9dc"/><stop offset=".82" stop-color="#fae8b3"/><stop offset="1" stop-color="#cc9c58"/></radialGradient>
+            <pattern id="brick" width="36" height="19" patternUnits="userSpaceOnUse"><path d="M0 0h36M0 19h36M18 0v9M0 9v10M36 9v10" fill="none" stroke="#382718" stroke-opacity=".18"/></pattern>
+            <g id="arch"><path d="M-9 48V11Q0-8 9 11v37z" fill="#293642" stroke="#b28853" stroke-width="3"/><path d="M0 9v38" stroke="#a5804f" stroke-width="2"/></g>
+            <g id="finial"><path d="M-5 25V5L0-7 5 5v20z" fill="#c6a575" stroke="#675034" stroke-width="1.5"/><circle cy="-10" r="3" fill="#edd294"/></g>
+          </defs>
+          <g stroke="#6b5034" stroke-width="3" stroke-linejoin="round">
+            <path d="M42 716h260v214H42z" fill="url(#stone)"/><path d="M42 716h260v214H42z" fill="url(#brick)" stroke="none"/>
+            <path d="M49 718h22v212H49zm224 0h22v212h-22z" fill="#ae8758"/>
+            <path d="M68 490h208v233H68z" fill="url(#stone)"/>
+            <path d="M26 508h41v204H26zm251 0h41v204h-41z" fill="url(#stone)"/>
+            <path d="M20 495h304v15H20zm4 211h296v19H24z" fill="#b7905b"/>
+            <path d="M59 400h226v97H59z" fill="url(#stone)"/>
+            <path d="M47 397l50-85h150l50 85z" fill="url(#roof)"/>
+            <path d="M49 396l19-9 16 6 22-4 23 5 17-5 31 5 26-5 26 5 17-6 28 9 18-4 16 5" stroke="#e1e3d8" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M110 231h124v83H110z" fill="url(#stone)"/>
+            <path d="M108 230Q150 173 169 56h6q19 117 61 174z" fill="url(#roof)"/>
+            <path d="M111 229h122M108 313h128" stroke="#d9b17a" stroke-width="10"/>
+            <path d="M172 57V18m-13 12h26" stroke="#efd39a" stroke-width="4"/><circle cx="172" cy="14" r="5" fill="#efd39a"/>
+            <g stroke="#e4d7b4" stroke-width="2" fill="#27333d"><path d="M139 191l9-15 9 15v8h-18zm24-35 9-16 9 16v8h-18zm23 35 9-15 9 15v8h-18z"/></g>
+            <use href="#arch" transform="translate(126 250) scale(.8)"/><use href="#arch" transform="translate(149 250) scale(.8)"/><use href="#arch" transform="translate(172 250) scale(.8)"/><use href="#arch" transform="translate(195 250) scale(.8)"/><use href="#arch" transform="translate(218 250) scale(.8)"/>
+            <use href="#arch" transform="translate(95 428)"/><use href="#arch" transform="translate(133 428)"/><use href="#arch" transform="translate(172 428)"/><use href="#arch" transform="translate(211 428)"/><use href="#arch" transform="translate(249 428)"/>
+            <use href="#finial" x="30" y="478"/><use href="#finial" x="314" y="478"/><use href="#finial" x="58" y="397"/><use href="#finial" x="286" y="397"/><use href="#finial" x="105" y="222"/><use href="#finial" x="239" y="222"/>
+            <rect x="87" y="506" width="170" height="170" rx="3" fill="#a98456" stroke="#523b25" stroke-width="4"/>
+            <circle cx="172" cy="590" r="78" fill="#5b452d" stroke="#e1bb7e" stroke-width="6"/>
+            <circle cx="172" cy="590" r="72" fill="url(#opal)" stroke="#d0aa70" stroke-width="2"/>
+            <g fill="#e6c58d" stroke-width="2"><path d="M89 508l15 5-10 14-5-7zm166 0l-15 5 10 14 5-7zM89 672l15-5-10-14-5 7zm166 0l-15-5 10-14 5 7z"/></g>
+            <path d="M17 685h310M17 732h310" stroke="#e3c18a" stroke-width="8"/>
+            <use href="#arch" transform="translate(95 752) scale(1 2.8)"/><use href="#arch" transform="translate(146 752) scale(1 2.8)"/><use href="#arch" transform="translate(198 752) scale(1 2.8)"/><use href="#arch" transform="translate(249 752) scale(1 2.8)"/>
+            <path d="M39 897l26-4 18 5 33-4 31 4 25-4 34 3 35-5 26 5 35-4" stroke="#eee9dc" stroke-width="6" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <img id="tower-image" class="tower-art" alt="" hidden>
+        <div class="dial">
+          <svg id="dial-svg" viewBox="0 0 100 100" role="presentation" xmlns="http://www.w3.org/2000/svg">
+            <g id="ticks" stroke="#543722" stroke-linecap="round"></g>
+            <g id="numerals" fill="#51351f" font-family="Georgia, 'Times New Roman', serif" font-weight="700" text-anchor="middle" dominant-baseline="central"></g>
+            <circle cx="50" cy="50" r="32" fill="none" stroke="#986a39" stroke-width=".28" opacity=".5"/>
+            <g id="hour-hand" fill="#573b25" stroke="#51351f" stroke-linejoin="round">
+              <path d="M50 20 53.1 36 51.6 43 51.6 56 48.4 56 48.4 43 46.9 36Z"/>
+              <path d="M50 24V44" stroke="#d2a96b" stroke-width=".45"/>
+            </g>
+            <g id="minute-hand" fill="#563723" stroke="#51351f" stroke-linejoin="round">
+              <path d="M50 8 52.15 30 51.2 42 51.2 58 48.8 58 48.8 42 47.85 30Z"/>
+              <path d="M50 13V42" stroke="#d2a96b" stroke-width=".4"/>
+            </g>
+            <g id="second-hand" fill="#963d36" stroke="#963d36" stroke-width=".7">
+              <path d="M50 5V62" fill="none"/><circle cx="50" cy="60" r="1.6" fill="#f3daa0"/>
+            </g>
+            <circle cx="50" cy="50" r="2.15" fill="#50341f"/><circle cx="50" cy="50" r=".8" fill="#f0ce84"/>
+          </svg>
+        </div>
+      </div>
+      <div id="scene-characters" class="scene-characters" hidden aria-label="Семеро друзей встречают Новый год">
+        <div id="scene-couple-wrap" class="hero-couple" hidden><img id="scene-couple" alt="Двое друзей в тёплых зимних шарфах" hidden></div>
+        <div id="scene-family-wrap" class="hero-family" hidden>
+          <img id="scene-group" alt="Четверо друзей с кружками какао и бенгальскими огнями" hidden>
+          <img id="scene-child" class="hero-child" alt="Ребёнок пары" hidden>
+        </div>
+      </div>
+      <div class="tower-caption"><span aria-hidden="true">✧</span> ELIZABETH TOWER <span aria-hidden="true">✧</span></div>
+    </section>
+
+    <section class="timer-card" aria-label="Обратный отсчёт до Нового года">
+      <div class="timer-heading">
+        <p id="timer-title" class="label">ДО НОВОГО ГОДА</p><span class="zone-caption">Местное время</span>
+      </div>
+      <div class="countdown" id="countdown" role="timer" aria-label="До полуночи">
+        <div class="time-unit" id="days-unit" hidden><span id="days">00</span><small>ДНИ</small></div>
+        <div class="time-unit"><span id="hours">--</span><small>ЧАСЫ</small></div><b class="colon" aria-hidden="true">:</b>
+        <div class="time-unit"><span id="minutes">--</span><small>МИНУТЫ</small></div><b class="colon" aria-hidden="true">:</b>
+        <div class="time-unit"><span id="seconds">--</span><small>СЕКУНДЫ</small></div>
+      </div>
+      <div id="final-countdown" class="final-countdown" hidden role="timer" aria-label="Последняя минута до Нового года">
+        <div class="final-number"><span id="final-seconds">60</span><small>СЕКУНД</small></div>
+        <div class="final-track" aria-hidden="true"><div id="final-progress"></div></div>
+      </div>
+      <div class="clock-line"><span class="live-dot" aria-hidden="true"></span> Сейчас <time id="digital">--:--:--</time><span id="preview-badge" hidden>ТЕСТ</span></div>
+    </section>
+
+    <section class="greeting" id="greeting" hidden aria-labelledby="greeting-title">
+      <button id="close-greeting" class="close-greeting" aria-label="Скрыть поздравление" type="button">×</button>
+      <div class="greeting-ornament" aria-hidden="true">✦ ─── ✦ ─── ✦</div>
+      <p class="greeting-kicker">С НОВЫМ НАЧАЛОМ</p>
+      <h2 id="greeting-title"></h2>
+      <p id="greeting-copy"></p>
+      <div id="greeting-characters" class="greeting-characters" hidden aria-label="Все герои новогодней открытки">
+        <div id="hero-couple-wrap" class="hero-couple" hidden><img id="hero-couple" alt="Двое друзей в тёплых зимних шарфах" hidden></div>
+        <div id="hero-family-wrap" class="hero-family" hidden>
+          <img id="hero-group" alt="Четверо друзей с кружками какао и бенгальскими огнями" hidden>
+          <img id="hero-child" class="hero-child" alt="Ребёнок пары с бенгальским огоньком" hidden>
+        </div>
+      </div>
+      <button class="replay" id="replay" type="button">✧ Повторить салют</button>
+    </section>
+    <button id="open-greeting" class="open-greeting" type="button" hidden>✦ Показать поздравление</button>
+  </main>
+
+  <footer class="footer"><span>Согревает не время, а те, с кем его встречаешь.</span><span>2026 → 2027</span></footer>
+  <aside id="debug-panel" class="debug-panel" hidden aria-label="Настройка циферблата">
+    <div class="debug-title">Настройка циферблата <button id="debug-close" type="button" aria-label="Закрыть панель">×</button></div>
+    <div id="debug-sliders"></div>
+    <button id="copy-css" type="button">Copy CSS values</button>
+    <textarea id="css-output" rows="4" readonly aria-label="CSS значения" hidden></textarea>
+    <span id="copy-status" role="status"></span>
+  </aside>
+  <noscript><p class="noscript">Включите JavaScript, чтобы часы и новогодний отсчёт работали.</p></noscript>
+</body>
+</html>
