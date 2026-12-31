@@ -8,11 +8,7 @@ const CONFIG = Object.freeze({
   message: 'Пусть новый год принесёт тепло, удачу и добрые новости!',
   fireworksSeconds: 30,
   bellVolume: 0.22, // громкость боя; тихое тиканье настраивается отдельно
-  // Добавьте разрешённые для публикации музыкальные файлы в assets/audio/,
-  // затем перечислите их здесь. Пустой список скрывает кнопку музыки.
-  playlist: [
-    { src: './assets/audio/new-year.mp3', title: 'Новогодняя музыка' }
-  ]
+
 });
 
 const $ = id => document.getElementById(id);
@@ -235,7 +231,7 @@ function unlockOnGesture() {
 }
 
 // Независимый локальный музыкальный плейлист. Автозапуска нет.
-const tracks = CONFIG.playlist.filter(item => item && typeof item.src === 'string' && item.src.startsWith('./assets/audio/'));
+const tracks = (Array.isArray(window.NY_PLAYLIST) ? window.NY_PLAYLIST : []).filter(item => item && typeof item.src === 'string' && item.src.startsWith('./assets/audio/'));
 let player = null;
 let trackIndex = 0;
 let musicPlaying = false;
